@@ -15,10 +15,11 @@ const API_BASE = '/api';
 class ApiClient {
   private async request<T>(endpoint: string, options?: RequestInit): Promise<T> {
     const response = await fetch(`${API_BASE}${endpoint}`, {
+      ...options,
       headers: {
         'Content-Type': 'application/json',
+        ...(options?.headers ?? {}),
       },
-      ...options,
     });
 
     if (!response.ok) {
@@ -53,8 +54,7 @@ class ApiClient {
   }
 
   async getHealth(): Promise<HealthResponse> {
-    const response = await fetch('/health');
-    return response.json();
+    return this.request<HealthResponse>('/health');
   }
 }
 
